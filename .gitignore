@@ -1,0 +1,20 @@
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Locally-cached source datasets — kept out of the repo per user request.
+# The processed data still lives in src/data/countries.ts (which IS committed
+# and ships in the JS bundle), so anyone who visits the deployed site or the
+# repo can still see it. For true privacy you'd need to keep countries.ts
+# local-only and inject it at build time.
+/data/sources/
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.log
