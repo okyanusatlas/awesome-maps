@@ -129,7 +129,9 @@ export function WorldMap({ map, region }: Props) {
                     onClick={(e) => {
                       e.stopPropagation();
                       if (!country) return;
-                      setSelected(country);
+                      setSelected((prev) =>
+                        prev?.iso3 === country.iso3 ? null : country,
+                      );
                     }}
                     style={{
                       default: {
