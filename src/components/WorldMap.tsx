@@ -24,10 +24,18 @@ type Props = {
 };
 
 type HoverState = {
-  country: Country;
+  // Display label — country name when matched, otherwise NE feature name.
+  label: string;
+  country: Country | undefined;
   x: number;
   y: number;
 };
+
+function geoLabel(geo: { properties?: Record<string, unknown> }): string {
+  const p = (geo.properties ?? {}) as Record<string, unknown>;
+  const name = p.NAME ?? p.ADMIN ?? p.name;
+  return typeof name === "string" ? name : "Unknown";
+}
 
 export function WorldMap({ map, region }: Props) {
   const [hover, setHover] = useState<HoverState | null>(null);
@@ -102,12 +110,20 @@ export function WorldMap({ map, region }: Props) {
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"
                     onMouseEnter={(e) => {
-                      if (!country) return;
-                      setHover({ country, x: e.clientX, y: e.clientY });
+                      setHover({
+                        label: country?.name ?? geoLabel(geo),
+                        country,
+                        x: e.clientX,
+                        y: e.clientY,
+                      });
                     }}
                     onMouseMove={(e) => {
-                      if (!country) return;
-                      setHover({ country, x: e.clientX, y: e.clientY });
+                      setHover({
+                        label: country?.name ?? geoLabel(geo),
+                        country,
+                        x: e.clientX,
+                        y: e.clientY,
+                      });
                     }}
                     onMouseLeave={() => setHover(null)}
                     onClick={(e) => {
@@ -144,6 +160,7 @@ export function WorldMap({ map, region }: Props) {
 
       {hover && !selected && (
         <CountryHoverLabel
+          label={hover.label}
           country={hover.country}
           map={map}
           x={hover.x}
